@@ -6,7 +6,7 @@
     <title>Unity Web Player | Strategya</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
+  <style>#unity-canvas { touch-action: none; }</style></head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
@@ -55,9 +55,9 @@
       var loaderUrl = buildUrl + "/WebGL.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data?hud=icons-1",
-        frameworkUrl: buildUrl + "/WebGL.framework.js?hud=icons-1",
-        codeUrl: buildUrl + "/WebGL.wasm?hud=icons-1",
+        dataUrl: buildUrl + "/WebGL.data?fix=touch-records-1",
+        frameworkUrl: buildUrl + "/WebGL.framework.js?fix=touch-records-1",
+        codeUrl: buildUrl + "/WebGL.wasm?fix=touch-records-1",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Strategya",
