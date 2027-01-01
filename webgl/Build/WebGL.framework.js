@@ -16417,6 +16417,7 @@ var wasmImports = {
   "invoke_viiiiii": invoke_viiiiii,
   "invoke_viiiiiifii": invoke_viiiiiifii,
   "invoke_viiiiiii": invoke_viiiiiii,
+  "invoke_viiiiiiifi": invoke_viiiiiiifi,
   "invoke_viiiiiiii": invoke_viiiiiiii,
   "invoke_viiiiiiiii": invoke_viiiiiiiii,
   "invoke_viiiiiiiiii": invoke_viiiiiiiiii,
@@ -17201,6 +17202,11 @@ var dynCall_iiifiii = Module["dynCall_iiifiii"] = function() {
 };
 
 /** @type {function(...*):?} */
+var dynCall_viiiiiiifi = Module["dynCall_viiiiiiifi"] = function() {
+  return (dynCall_viiiiiiifi = Module["dynCall_viiiiiiifi"] = Module["asm"]["dynCall_viiiiiiifi"]).apply(null, arguments);
+};
+
+/** @type {function(...*):?} */
 var dynCall_ifi = Module["dynCall_ifi"] = function() {
   return (dynCall_ifi = Module["dynCall_ifi"] = Module["asm"]["dynCall_ifi"]).apply(null, arguments);
 };
@@ -17466,11 +17472,6 @@ var dynCall_iifii = Module["dynCall_iifii"] = function() {
 };
 
 /** @type {function(...*):?} */
-var dynCall_viiiiiiifi = Module["dynCall_viiiiiiifi"] = function() {
-  return (dynCall_viiiiiiifi = Module["dynCall_viiiiiiifi"] = Module["asm"]["dynCall_viiiiiiifi"]).apply(null, arguments);
-};
-
-/** @type {function(...*):?} */
 var dynCall_vififi = Module["dynCall_vififi"] = function() {
   return (dynCall_vififi = Module["dynCall_vififi"] = Module["asm"]["dynCall_vififi"]).apply(null, arguments);
 };
@@ -17543,6 +17544,11 @@ var dynCall_iiiifffiii = Module["dynCall_iiiifffiii"] = function() {
 /** @type {function(...*):?} */
 var dynCall_iiiiffii = Module["dynCall_iiiiffii"] = function() {
   return (dynCall_iiiiffii = Module["dynCall_iiiiffii"] = Module["asm"]["dynCall_iiiiffii"]).apply(null, arguments);
+};
+
+/** @type {function(...*):?} */
+var dynCall_iiiifiii = Module["dynCall_iiiifiii"] = function() {
+  return (dynCall_iiiifiii = Module["dynCall_iiiifiii"] = Module["asm"]["dynCall_iiiifiii"]).apply(null, arguments);
 };
 
 /** @type {function(...*):?} */
@@ -17628,11 +17634,6 @@ var dynCall_iiiifiiiii = Module["dynCall_iiiifiiiii"] = function() {
 /** @type {function(...*):?} */
 var dynCall_iiiifiiii = Module["dynCall_iiiifiiii"] = function() {
   return (dynCall_iiiifiiii = Module["dynCall_iiiifiiii"] = Module["asm"]["dynCall_iiiifiiii"]).apply(null, arguments);
-};
-
-/** @type {function(...*):?} */
-var dynCall_iiiifiii = Module["dynCall_iiiifiii"] = function() {
-  return (dynCall_iiiifiii = Module["dynCall_iiiifiii"] = Module["asm"]["dynCall_iiiifiii"]).apply(null, arguments);
 };
 
 /** @type {function(...*):?} */
@@ -20434,6 +20435,17 @@ function invoke_iiifiii(index,a1,a2,a3,a4,a5,a6) {
   var sp = stackSave();
   try {
     return dynCall_iiifiii(index,a1,a2,a3,a4,a5,a6);
+  } catch(e) {
+    stackRestore(sp);
+    if (e !== e+0) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiiiifi(index,a1,a2,a3,a4,a5,a6,a7,a8,a9) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiiiifi(index,a1,a2,a3,a4,a5,a6,a7,a8,a9);
   } catch(e) {
     stackRestore(sp);
     if (e !== e+0) throw e;
