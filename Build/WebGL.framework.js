@@ -7315,6 +7315,22 @@ var tempI64;
           requestOptions.timeout = timeout;
   	}
 
+  function _NeonPhoneOrientation(portrait) {
+      var canvas = Module['canvas'];
+      var orientation = portrait ? 'portrait' : 'landscape';
+      // Fit an unrotated canvas so Unity pointer positions stay in canvas coordinates
+      // even when the browser only allows hardware orientation lock in fullscreen.
+      canvas.style.position = 'absolute';
+      canvas.style.top = canvas.style.left = '50%';
+      canvas.style.transform = 'translate(-50%, -50%)';
+      canvas.style.width = portrait ? 'min(100vw, 75vh)' : '100vw';
+      canvas.style.height = portrait ? '100vh' : 'min(100vh, 75vw)';
+      try {
+        if (screen.orientation && screen.orientation.lock)
+          screen.orientation.lock(orientation).catch(function() {});
+      } catch (e) {}
+    }
+
   var exceptionCaught =  [];
   
   
@@ -16039,6 +16055,7 @@ var wasmImports = {
   "JS_WebRequest_SetRedirectLimit": _JS_WebRequest_SetRedirectLimit,
   "JS_WebRequest_SetRequestHeader": _JS_WebRequest_SetRequestHeader,
   "JS_WebRequest_SetTimeout": _JS_WebRequest_SetTimeout,
+  "NeonPhoneOrientation": _NeonPhoneOrientation,
   "__cxa_begin_catch": ___cxa_begin_catch,
   "__cxa_end_catch": ___cxa_end_catch,
   "__cxa_find_matching_catch_2": ___cxa_find_matching_catch_2,
@@ -17172,6 +17189,11 @@ var dynCall_iiffi = Module["dynCall_iiffi"] = function() {
 };
 
 /** @type {function(...*):?} */
+var dynCall_iiifffiiiii = Module["dynCall_iiifffiiiii"] = function() {
+  return (dynCall_iiifffiiiii = Module["dynCall_iiifffiiiii"] = Module["asm"]["dynCall_iiifffiiiii"]).apply(null, arguments);
+};
+
+/** @type {function(...*):?} */
 var dynCall_iiifiiiiiffffi = Module["dynCall_iiifiiiiiffffi"] = function() {
   return (dynCall_iiifiiiiiffffi = Module["dynCall_iiifiiiiiffffi"] = Module["asm"]["dynCall_iiifiiiiiffffi"]).apply(null, arguments);
 };
@@ -17214,11 +17236,6 @@ var dynCall_ifi = Module["dynCall_ifi"] = function() {
 /** @type {function(...*):?} */
 var dynCall_iiji = Module["dynCall_iiji"] = function() {
   return (dynCall_iiji = Module["dynCall_iiji"] = Module["asm"]["dynCall_iiji"]).apply(null, arguments);
-};
-
-/** @type {function(...*):?} */
-var dynCall_iiifffiiiii = Module["dynCall_iiifffiiiii"] = function() {
-  return (dynCall_iiifffiiiii = Module["dynCall_iiifffiiiii"] = Module["asm"]["dynCall_iiifffiiiii"]).apply(null, arguments);
 };
 
 /** @type {function(...*):?} */
@@ -20376,6 +20393,17 @@ function invoke_iiffi(index,a1,a2,a3,a4) {
   }
 }
 
+function invoke_iiifffiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiifffiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10);
+  } catch(e) {
+    stackRestore(sp);
+    if (e !== e+0) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_iiifiiiiiffffi(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13) {
   var sp = stackSave();
   try {
@@ -20457,17 +20485,6 @@ function invoke_ifi(index,a1,a2) {
   var sp = stackSave();
   try {
     return dynCall_ifi(index,a1,a2);
-  } catch(e) {
-    stackRestore(sp);
-    if (e !== e+0) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_iiifffiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10) {
-  var sp = stackSave();
-  try {
-    return dynCall_iiifffiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10);
   } catch(e) {
     stackRestore(sp);
     if (e !== e+0) throw e;
